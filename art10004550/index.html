@@ -1,0 +1,1693 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Rescued articles from Vector, the journal of the British APL Association">
+      
+      
+      
+        <link rel="canonical" href="https://5jt.github.io/vector-rescue/art10004550/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.0.67">
+    
+    
+      
+        <title>Exploring ActiveX Data Objects from Dyalog APL - Vector archive</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.4ae390e2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/vector.css?v=9d267849">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  
+    <meta name="robots" content="noindex">
+  
+
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#abstract" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Vector archive" class="md-header__button md-logo" aria-label="Vector archive" data-md-component="logo">
+      
+  <img src="../assets/images/baa-logogram.svg" alt="Vector archive">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Vector archive
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Exploring ActiveX Data Objects from Dyalog APL
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Vector archive" class="md-nav__button md-logo" aria-label="Vector archive" data-md-component="logo">
+      
+  <img src="../assets/images/baa-logogram.svg" alt="Vector archive">
+
+    </a>
+    Vector archive
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Project status
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../full-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Full index
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volumes
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Volumes
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 1, 1984–1985
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 2, 1985–1986
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 3, 1986–1987
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 4, 1987–1988
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 5, 1988–1989
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 6, 1989–1990
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 7, 1990–1991
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 8, 1991–1992
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 9, 1992–1993
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 10, 1993–1994
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 11, 1994–1995
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 12, 1995–1996
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 13, 1996–1997
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 14, 1997–1998
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 15, 1998–1999
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 16, 1999–2000
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 17, 2000–2001
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 18, 2001–2002
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 19, 2002–2003
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 20, 2003–2004
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 21, 2004–2005
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 22, 2005–2006
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 23, 2008
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 24, 2008–2010
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 25, 2011–2012
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 26, 2013–2016
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume 27, 2016–2022
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../archive-review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Comparison with the archive
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#abstract" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Abstract
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Introduction
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ado-object-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ADO Object Model
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#basic-ado-application-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Basic ADO Application Steps
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-a-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open a Connection
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-a-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Create a Command
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#execute-the-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Execute the Command
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manipulate-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Manipulate the Data
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#control-the-transactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Control the Transactions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retrieve-the-information-from-collections" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Retrieve the Information from Collections
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparison-between-different-approaches-to-data-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Comparison between Different Approaches to Data Access
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ado-dao-rdo-and-odbc-api-feature-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ADO, DAO, RDO and ODBC API Feature Comparison
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conclusions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        References
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="__skip">Exploring ActiveX Data Objects from Dyalog APL</h1>
+<p class="byline transcribed-text">by J. Korablev and G. Roche (Gunter.Roche@gmx.de)</p>
+
+  <p class="printed"><a href="../16/#n4-april-2000">Vector 16:4</a>, page 116</p>
+
+
+  <p class="subject-tags"><a class="md-tag" href="../tags/#tag-system-interfaces">system interfaces</a> <a class="md-tag" href="../tags/#tag-data-and-files">data and files</a> </p>
+
+<div class="transcribed-text"><p class="transcribed"><em>Transcribed from the printed issue; not yet reviewed. <a href="../16/4/VOL.16-NO.4-APRIL-2000.pdf#page=118">Read it in the PDF of the issue, page 116</a></em></p>
+<h2 id="abstract">Abstract<a class="headerlink" href="#abstract" title="Permanent link">&para;</a></h2>
+<p>This paper presents a short overview of the ActiveX Data Objects (ADO) model and the main steps for application development in Dyalog APL. ADO was created by Microsoft in order to provide an easy-to-use application level interface to currently known data sources. This interface is based on the underlying system service OLE DB and is used in tools for rapid application development. ADO is easily accessible for users, because it is included with popular Microsoft products such as Internet Explorer 4.0, Internet Information Server 4.0 etc. ADO is also available for download from the Microsoft Web site (the OLE DB SDK, the Microsoft Data Access Components 2.0, and the Data Access SDK). The implementation of ADO in Dyalog APL is based upon OLE Automation, a mechanism that allows one application to control another, and which provides the ability to mix code written in different programming languages.</p>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<p>OLE DB and ADO are the low and high levels of interface that enable Universal Data Access. This is Microsoft strategy for providing access to all types of information from a variety of data sources (relational and non-relational data, mainframe ISAM/VSAM, hierarchical databases, emails and file system, text, graphical, and more). For each kind of the data source there is a specific service component, called a provider. An integral part of OLE DB is the OLE DB Provider for ODBC, which enables OLE DB to communicate with today’s popular ODBC drivers and data sources.</p>
+<p>There is a definite difference between ADO and OLE DB from the developers’ point of view. OLE DB enables universal access to any data. ADO facilitates it for developers of programs. Since ADO is located on top of OLE DB, it has a low memory overhead, and a small disk footprint. ADO supports key features for building client/server and Web-based applications, including the following:</p>
+<ul>
+<li>Independently-created objects. This allows the programmer to create and work only with the objects that are required.</li>
+<li>Improved performance by updating all data on the server in a single update (Batch Updating).</li>
+<li>Support for stored procedures.</li>
+<li>Different cursor types.</li>
+<li>Automatic or manual parameters management for better performance and more control.</li>
+</ul>
+<p>ADO is implemented as an OLE Automation Server and is accessed from Dyalog APL using the <code>OLEClient</code> object. Note that OLE is very dependent on the Visual Basic programming language and APL syntax is more restricted than Visual Basic. This discussion of the ADO object model aims to cover the main steps involved in application development with Dyalog APL.</p>
+<h2 id="ado-object-model">ADO Object Model<a class="headerlink" href="#ado-object-model" title="Permanent link">&para;</a></h2>
+<p>ADO consists of 7 objects as described in the following figure:</p>
+<p><img alt="Diagram of boxes joined by arrows: Connection, Command and Recordset linked to one another by two-way arrows; Connection points to Errors and Properties, Command to Parameters and Properties, Recordset to Fields and Properties, and Fields to Properties" src="figure1.jpg" /></p>
+<p><em>Figure 1. ADO object model and the interaction between objects</em></p>
+<p>The <strong>Connection</strong> (drives a connection under a definite provider), <strong>Command</strong> (executes a command, such as a command text, stored procedure, command prepare etc.), and <strong>Recordset</strong> (a set of records returned by commands) objects are <em>top-level</em> objects that can be created and destroyed independently. They are registered in the Windows registry as ADODB.Connection, ADODB.Command, and ADODB.Recordset, respectively.</p>
+<p>In addition to these three top-level objects, there are four other subsidiary objects, that exist only within the context of their parent objects, and cannot be created separately, namely <strong>Parameter, Field, Error</strong> and <strong>Property.</strong></p>
+<p>The <strong>Parameter</strong> (ADODB.Parameter in the Windows registry) object can be created independently of a <strong>Command</strong> object. In this case it must be included in a <strong>Parameters</strong> collection of a <strong>Command</strong> before it is used in a command. <strong>Parameter</strong> objects can be created from the <strong>Parameters</strong> collection too, where they are placed automatically as a result of a statement syntax setting in a <strong>Command</strong> object. Calling its <strong>Execute</strong> method assigns corresponding <strong>Value</strong> properties to all <strong>Parameter</strong> objects in the collection. It provides the facility to use bind variables in SQL expressions. The <strong>Field</strong> object provides structural information about a single column of data within a <strong>Recordset</strong>. The <strong>Error</strong> object supplies extended error information about an error condition generated by the provider. The <strong>Property</strong> object describes provider-defined characteristics of an ADO object.</p>
+<p>Each of the <strong>Error, Property, Parameter</strong> and <strong>Field</strong> objects are accumulated in the corresponding collections: <strong>Errors, Properties, Parameters,</strong> and <strong>Fields.</strong> (A Collection is a special kind of object that contains a set of other objects; you can think of it as a vector of objects.)</p>
+<p>There are two ways to access the properties and methods of ADO objects from Dyalog APL. If, when an instance of an ADO object is created as an OLEClient object, the ‘AutoBrowse’ property is set to 1 (the default), the methods and the properties of this object appear as functions and variables in the OLEClient namespace. In principle, with a few exceptions, a method corresponds to an APL function and a property corresponds to an APL variable. This is possible because ADO objects have a type-library file with type information, that includes the name of the methods and properties exported by the object, together with descriptions of the arguments to each method and descriptions of the data types of each property. An alternative, is to specify AutoBrowse as 0 when creating the OLEClient. This causes Dyalog APL to create an empty namespace whose methods are accessible using <code>3 ⎕NQ</code> and whose properties may be queried and set using <code>⎕WG</code>, <code>⎕WS</code>. This approach is faster, because APL does not have to read the object’s type-library for the information it needs to establish functions and variables corresponding to the object’s methods and properties. However, in practice it is much better/safer/more maintainable to leave AutoBrowse as 1.</p>
+<h2 id="basic-ado-application-steps">Basic ADO Application Steps<a class="headerlink" href="#basic-ado-application-steps" title="Permanent link">&para;</a></h2>
+<p>This section describes the general flow and the basic steps for developing ADO applications in Dyalog APL. Most such applications use some variation of the following steps:</p>
+<ul>
+<li>Connect to a data source by means of a <strong>Connection</strong> object. Optionally, begin an explicit or implicit transaction.</li>
+<li>Optionally, create a <strong>Command</strong> object to represent an SQL command with or without parameters.</li>
+<li>Optionally, if a parameterized command is involved, specify columns, tables, and values in the SQL command as variable parameters via the <strong>Parameter</strong> object.</li>
+<li>Execute the command. This can be carried out by the <strong>Command, Connection,</strong> or <strong>Recordset</strong> object.</li>
+<li>After executing, a result is returned in a storage object <strong>Recordset.</strong></li>
+<li>Optionally, view, sort, filter, and navigate the data in a <strong>Recordset.</strong></li>
+<li>Edit, add, delete the data in a <strong>Recordset.</strong> Work directly with columns or rows via the <strong>Fields</strong> collection and <strong>Field</strong> objects.</li>
+<li>If it is all right, update the data source with changes from the object <strong>Recordset.</strong></li>
+<li>If a transaction was used, commit or rollback the changes made during the transaction. This is a function of the <strong>Connection</strong> object.</li>
+<li>Retrieve the providers’ information about each object via a <strong>Properties</strong> collection. Each collection contains a set of <strong>Property</strong> objects for a specific instance of an object.</li>
+<li>Retrieve the information about errors during connection (<strong>Error</strong> objects via <strong>Errors</strong> collection).</li>
+</ul>
+<p>The interaction between the ADO objects (methods, properties and objects collections for object creation) was shown in Figure 1.</p>
+<h2 id="open-a-connection">Open a Connection<a class="headerlink" href="#open-a-connection" title="Permanent link">&para;</a></h2>
+<p>The first step in any application is the connection to the data source. The data source is described in a <em>connection string.</em> The parameters, specified in a connection string, may differ for each provider and data source.</p>
+<p>The main way for ADO to open a connection is to call the <strong>Connection.Open</strong> method with connection string, user id, password, and connection scheme (if undefined -1) as parameters:</p>
+<div class="language-apl highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">⍝ Create object 'ADODB.Connection'</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w"> </span><span class="s1">'C1'</span><span class="c1">#.⎕WC'OLEClient' 'ADODB.Connection'</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1">⍝ Open connection</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w"> </span><span class="c1">#.C1.Open'Provider=SQLOLEDB;UserID=sa;Password=;database=pubs' 'sa' ''(-1)</span>
+</span></code></pre></div>
+<p>Another way is to invoke the shortcut method, <strong>Recordset.Open,</strong> to both open a connection and instantiate a command object in one operation:</p>
+<div class="language-apl highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">⍝ Create object 'ADODB.Recordset'</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w"> </span><span class="s1">'R1'</span><span class="c1">#.⎕WC'OLEClient' 'ADODB.Recordset'</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1">⍝ Open a connection</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w"> </span><span class="nv">Con</span><span class="kd">←</span><span class="s1">'Provider=SQLOLEDB;User ID=sa;Password=;database=pubs'</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w"> </span><span class="c1">#.R1.Open 'select * from authors' Con 2 3 1</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1">⍝ Create namespace for this connection from property</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w"> </span><span class="s1">'C1'</span><span class="w"> </span><span class="c1">#.⎕WC #.R1.ActiveConnection</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1">⍝ Create namespace for a command object from property</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w"> </span><span class="s1">'Com1'</span><span class="w"> </span><span class="c1">#.⎕WC #.R1.ActiveCommand</span>
+</span></code></pre></div>
+<p>Number 2 in Open means dynamic cursor without restrictions, 3 means optimistic lock type, 1 interprets the text string in the first parameter as an SQL-command.</p>
+<p>Alternatively, it is possible to use the <strong>Command</strong> object:</p>
+<div class="language-apl highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">⍝ Create object 'ADODB.Command'</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w"> </span><span class="s1">'Com1'</span><span class="c1">#.⎕WC 'OLEClient' 'ADODB.Command'</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1">⍝ Open a connection</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w"> </span><span class="c1">#.Com1.ActiveConnection←'Provider=SQLOLEDB;User ID=sa;Password=;database=pubs'</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1">⍝ Create namespace for this connection from property</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w"> </span><span class="s1">'#.C1'</span><span class="c1">#.⎕WC #.Com1.ActiveConnection</span>
+</span></code></pre></div>
+<p>Methods for OLE objects require a set of parameters of which some (or even all) are optional. Typically, the values for missing parameters are supplied by defaults or are allocated instead from properties. For example, the Open method of the Recordset object takes up to five parameters that specify Source, ActiveConnection, CursorType, LockType and Options respectively. Each of these can be specified by an equivalent property and then omitted from the method call itself. For example, from Visual Basic for Applications (VBA):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>rstEmployees.CursorType = adOpenKeyset
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>rstEmployees.LockType = adLockOptimistic
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>rstEmployees.Open "employee", cnn1, , , adCmdTable
+</span></code></pre></div>
+<p>APL does not have any syntax to allow you to omit an element from the argument to a function. In Dyalog APL, this problem is circumvented by naming the appropriate parameters explicity. Only those parameters that follow missing ones need to be named. For example:</p>
+<div class="language-apl highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nv">rstEmployees</span><span class="na">.</span><span class="nv">CursorType</span><span class="kd">←</span><span class="nv">adOpenKeyset</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nv">rstEmployees</span><span class="na">.</span><span class="nv">LockType</span><span class="kd">←</span><span class="nv">adLockOptimistic</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nv">rstEmployees</span><span class="na">.</span><span class="nv">Open</span><span class="s1">'employee'</span><span class="w"> </span><span class="s1">'cnn1'</span><span class="p">(</span><span class="s1">'Options'</span><span class="nv">adCmdTable</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="create-a-command">Create a Command<a class="headerlink" href="#create-a-command" title="Permanent link">&para;</a></h2>
+<p>A query command, typically written in SQL, requires the data source to return a <strong>Recordset</strong> object, containing rows of requested information, or used to change data in the database. The following steps with the collections, methods, and properties of a <strong>Command</strong> object will do it:</p>
+<ul>
+<li>Define the executable text of the command (for example, an SQL statement) in the <strong>CommandText</strong> property.</li>
+<li>Define parameterized queries or a stored procedure. In the command, ‘?’ placeholder substrings are replaced with parameters when a command is executed. This is possible only with the Command object.</li>
+<li>Specify the type of command in the <strong>CommandType</strong> property.</li>
+<li>
+<p>Control whether or not the provider saves a compiled version of the command in the <strong>Prepared</strong> property to optimize performance.</p>
+<div class="language-apl highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1">#.Com1.CommandText←'select * from authors where state=?'</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1">#.Com1.CommandType←1</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1">#.Com1.Prepared←1</span>
+</span></code></pre></div>
+</li>
+</ul>
+<p>Depending on the functionality of the data provider, some <strong>Command</strong> collections, methods, or properties may generate an error when referenced.</p>
+<h2 id="execute-the-command">Execute the Command<a class="headerlink" href="#execute-the-command" title="Permanent link">&para;</a></h2>
+<p>There are three methods that return a <strong>Recordset: Connection.Execute, Command.Execute,</strong> and <strong>Recordset.Open.</strong></p>
+<p>These methods are optimized to provide the benefits of each object:</p>
+<ul>
+<li>
+<p>Both <strong>Execute</strong> methods return fast but read-only, forward-only <strong>Recordset</strong> objects.</p>
+<div class="language-apl highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="w"> </span><span class="s1">'#.R1'</span><span class="c1">#.C1.Execute 'select * from authors' 1 1     ⍝ Connection object</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="c1">⍝ Command object without parameters</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w"> </span><span class="c1">#.Com1.CommandText←'select * from authors where state=''CA'''</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w"> </span><span class="s1">'#.R1'</span><span class="c1">#.Com1.Execute 1 '' 1</span>
+</span></code></pre></div>
+<p>The second parameter of the connection object method and the first parameter of the command object method is meaningless in Dyalog APL (any number). Both of the last parameters specify command text interpretation.</p>
+</li>
+<li>
+<p>The <strong>Command.Execute</strong> method allows the use of parameterized commands that can be invoked repeatedly.</p>
+<div class="language-apl highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">⍝ Command object with parameters</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w"> </span><span class="c1">#.Com1.CommandText←'select * from authors where state=?'</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w"> </span><span class="s1">'#.R1'</span><span class="c1">#.Com1.Execute ('CA') 1</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>As mentioned above in the example of creating a connection, the <strong>Open</strong> method allows you to define the strategy and object used to access the data in the <strong>CursorType</strong> parameter; and the degree of isolation from other users, and whether the cursor should support updates in immediate or batch modes in the <strong>LockType</strong> parameter.</p>
+</li>
+</ul>
+<h2 id="manipulate-the-data">Manipulate the Data<a class="headerlink" href="#manipulate-the-data" title="Permanent link">&para;</a></h2>
+<p>In ADO almost all processing of data is performed using <strong>Recordset</strong> objects. All <strong>Recordset</strong> objects consist of records (rows) and fields (columns) and are used to manipulate data from a provider:</p>
+<ol>
+<li>Use <strong>MoveFirst, MoveLast, MoveNext,</strong> and <strong>MovePrevious</strong> methods, as well as the <strong>Move</strong> method, and <strong>Filter</strong> properties to navigate the data. Forward-only <strong>Recordset</strong> objects support only the <strong>MoveNext</strong> method.</li>
+<li>Examine the position in the data set by means of the <strong>BOF</strong> and <strong>EOF</strong> properties for a begin and end of file during processing, the edit mode via the property <strong>EditMode,</strong> the state of the object with <strong>State</strong> property.</li>
+<li>Fetch the data using the <strong>GetRows</strong> method.</li>
+<li>Edit the data directly in the fields of the current record: insert using the <strong>AddNew</strong> method, update using the <strong>Update</strong> methods, delete via the <strong>Delete</strong> method. If a provider supports batch updating, more than one record can be transmitted in a single call to the database by means of the <strong>UpdateBatch</strong> method.</li>
+</ol>
+<div class="language-apl highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="w"> </span><span class="s1">'R1'</span><span class="c1">#.⎕WC'OLEClient' 'ADODB.Recordset'</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="c1">⍝ Connect to OLEDB Provider for ODBC and open the Recordset object</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w"> </span><span class="nv">C</span><span class="kd">←</span><span class="s1">'Provider=MSDASQL;UserID=sa;Password=;Data Source=LocalServer;database=proba'</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w"> </span><span class="c1">#.R1.Open 'select * from table' C 2 3 1</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="c1">⍝ Fetch 5 records in the variable 'Table'</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w"> </span><span class="c1">#.Table←#.R1.GetRows 5</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1">⍝ Return to first record</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w"> </span><span class="c1">#.R1.MoveFirst</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w"> </span><span class="s1">'#.R1.Flds'</span><span class="c1">#.⎕WC #.R1.Fields         ⍝ Create fields collection</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w"> </span><span class="s1">'#.R1.Flds.Fld1'</span><span class="c1">#.R1.Flds.Item 0     ⍝ Create 1. Field object</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w"> </span><span class="s1">'#.R1.Flds.Fld2'</span><span class="c1">#.R1.Flds.Item 1     ⍝ Create 2. Field object</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="w"> </span><span class="s1">'#.R1.Flds.Fld3'</span><span class="c1">#.R1.Flds.Item 2     ⍝ Create 3. Field object</span>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="w"> </span><span class="c1">#.R1.AddNew ⍬                        ⍝ Switch on insert mode</span>
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="w"> </span><span class="c1">#.R1.Flds.Fld1.Value←6               ⍝ Set value of 1.field</span>
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="w"> </span><span class="c1">#.R1.Flds.Fld2.Value←'description'   ⍝ Set value of 2.field</span>
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="c1">⍝ Insert large data by means of AppendChunk method of Field object</span>
+</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a><span class="w"> </span><span class="c1">#.R1.Flds.Fld3.AppendChunk 'First part of long data. '</span>
+</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="w"> </span><span class="c1">#.R1.Flds.Fld3.AppendChunk 'Second part of long data.'</span>
+</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a><span class="w"> </span><span class="c1">#.R1.Update ⍬                        ⍝ Update database</span>
+</span></code></pre></div>
+<h2 id="control-the-transactions">Control the Transactions<a class="headerlink" href="#control-the-transactions" title="Permanent link">&para;</a></h2>
+<p>When a set of changes that were made to the data source must be saved or cancelled as a single unit, the following transaction methods of the Connection object are employed:</p>
+<ul>
+<li><strong>BeginTrans</strong> begins a new transaction;</li>
+<li><strong>CommitTrans</strong> saves any changes and ends the current transaction;</li>
+<li><strong>RollbackTrans</strong> cancels any changes made during the current transaction and ends the transaction.</li>
+</ul>
+<p>In the above code <code>#.C1.BeginTrans</code> can be included, for example, after <code>#.R1.MoveFirst</code> and <code>#.C1.CommitTrans</code> or <code>#.C1.RollbackTrans</code> after <code>#.R1.Update ⍬</code>.</p>
+<p>If a provider supports it, the transaction can also be controlled using the Execute method of the <strong>Connection</strong> object or <strong>Command</strong> object, with command text for the begin, commit and rollback transaction (for example, 'BEGIN TRAN', 'COMMIT TRAN', 'ROLLBACK TRAN' of TransactSQL of MS SQL Server).</p>
+<p>Not all providers support transactions. The sign that the provider supports transactions is the provider-defined property “Transaction DDL”, appearing in the <strong>Connection</strong> object’s <strong>Properties</strong> collection. If the provider does not support transactions, calling one of these methods will return an error.</p>
+<h2 id="retrieve-the-information-from-collections">Retrieve the Information from Collections<a class="headerlink" href="#retrieve-the-information-from-collections" title="Permanent link">&para;</a></h2>
+<p>The main information about the <strong>Property, Parameter,</strong> and <strong>Field</strong> objects (from the corresponding collections <strong>Properties, Parameters,</strong> and <strong>Fields)</strong> can be retrieved using the <strong>Name</strong> and <strong>Value</strong> properties. <strong>Name</strong> provides the name of an object as a string value, <strong>Value</strong> indicates the value assigned to a <strong>Property, Parameter,</strong> or <strong>Field</strong> object and has the Variant data type. Only <strong>Name</strong> and <strong>Value</strong> properties are uniform for these objects. Other properties are mainly different.</p>
+<p>Any operation on the database involving ADO objects can generate one or more data provider warnings and errors. As each error or warning occurs, one or more <strong>Error</strong> objects are placed in the <strong>Errors</strong> collection of the <strong>Connection</strong> object.</p>
+<p>An <strong>Error</strong> object’s properties can be retrieved in order to obtain specific details about each error or warning, including the following:</p>
+<ul>
+<li>The <strong>Description</strong> property, which describes the situation in detail.</li>
+<li>The <strong>Number</strong> property, which contains unique identification of an error or a warning.</li>
+<li>The <strong>Source</strong> property, which identifies the origin of a problem.</li>
+<li>The <strong>SQLState</strong> is a five-character code for any problem encountered during the processing of an SQL statement.</li>
+<li><strong>NativeError</strong> properties, which describe the provider-specific error or warning code.</li>
+</ul>
+<p>The procedure with all these objects is similar:</p>
+<div class="language-apl highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="w"> </span><span class="s1">'C1'</span><span class="c1">#.⎕WC'OLEClient' 'ADODB.Connection'</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="c1">⍝ Open connection</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w"> </span><span class="c1">#.C1.Open'Provider=SQLOLEDB;UserID=sa;Password=;database=pubs' 'sa' ''(-1)</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w"> </span><span class="s1">'#.C1.Errs'</span><span class="c1">#.⎕WC #.C1.Errors         ⍝ Create errors collection</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w"> </span><span class="s1">'#.C1.Errs.Err1'</span><span class="c1">#.C1.Errs.Item 0     ⍝ Create 1. Error object</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w"> </span><span class="nv">DISPLAY</span><span class="w"> </span><span class="c1">#.C1.Errs.Err1.Number        ⍝ Show error number</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w"> </span><span class="nv">DISPLAY</span><span class="w"> </span><span class="c1">#.C1.Errs.Err1.Description   ⍝ Show error description</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w"> </span><span class="c1">#.C1.Errs.Clear              ⍝ Remove all of the objects from a collection</span>
+</span></code></pre></div>
+<p>The property <strong>Item</strong> of the Errors collection (and of other collections too) takes a parameter (an index) and returns an object, so it actually behaves more like a method.</p>
+<h2 id="comparison-between-different-approaches-to-data-access">Comparison between Different Approaches to Data Access<a class="headerlink" href="#comparison-between-different-approaches-to-data-access" title="Permanent link">&para;</a></h2>
+<p>Dyalog APL can choose from many of Microsoft’s technologies for accessing data sources. These include:</p>
+<ul>
+<li>Open Database Connectivity (ODBC) for relational data via the ODBC API code.</li>
+<li>Remote Data Objects (RDO) for ODBC data.</li>
+<li>Data Access Objects (DAO) for local data (Microsoft Jet database engine).</li>
+<li>DAO for ODBC data (ODBCDirect).</li>
+<li>Microsoft ActiveX Data Objects (ADO) for all types of data.</li>
+</ul>
+<p>All the above-mentioned object models (RDO, DAO, ODBCDirect, ADO) were invented to give developers the ability to avoid direct programming of the corresponding API. They are an artificial layer over this API, and provide all their functionality in an object model of type ‘easy-to-use’, rather than in a collection of function calls in a DLL.</p>
+<p>Today, there are features that are not available in ADO, but which are present in one of the alternative object technologies. However, the aim of ADO is to become a superset of DAO and RDO.</p>
+<p>One of ADO’s benefits here is the declaration of a simple and understandable language for accessing data. ADO now plays the role of the standard data access language for Microsoft tools and program products. For example, the current versions of Internet Information Server, Internet Explorer, Visual Basic, Visual C++, and Visual J++ can use ADO as their primary data access and control language. The next release of Microsoft Office promises to do this too.</p>
+<p>A list of the major features found in ADO, DAO, RDO or ODBC API applications, is presented in the following table.</p>
+<h2 id="ado-dao-rdo-and-odbc-api-feature-comparison">ADO, DAO, RDO and ODBC API Feature Comparison<a class="headerlink" href="#ado-dao-rdo-and-odbc-api-feature-comparison" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Feature</th>
+<th style="text-align: center;">ODBC API</th>
+<th style="text-align: center;">ADO 2.0</th>
+<th style="text-align: center;">DAO 3.5</th>
+<th style="text-align: center;">RDO 2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Type of data source</td>
+<td style="text-align: center;">ODBC</td>
+<td style="text-align: center;">Any</td>
+<td style="text-align: center;">Microsoft Jet, ISAM, ODBC</td>
+<td style="text-align: center;">ODBC</td>
+</tr>
+<tr>
+<td style="text-align: left;">Level of programming</td>
+<td style="text-align: center;">Low</td>
+<td style="text-align: center;">High</td>
+<td style="text-align: center;">High</td>
+<td style="text-align: center;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;">Asynchronous connection</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">Y</td>
+</tr>
+<tr>
+<td style="text-align: left;">Asynchronous running queries</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+</tr>
+<tr>
+<td style="text-align: left;">Disconnected Recordsets</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">Y</td>
+</tr>
+<tr>
+<td style="text-align: left;">Persistent Recordsets</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">N</td>
+</tr>
+<tr>
+<td style="text-align: left;">Events</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">Y</td>
+</tr>
+<tr>
+<td style="text-align: left;">Distributed transactions</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">Y</td>
+</tr>
+<tr>
+<td style="text-align: left;">Free-Threaded</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">N</td>
+</tr>
+<tr>
+<td style="text-align: left;">Independently-created objects</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+</tr>
+<tr>
+<td style="text-align: left;">Queries as methods</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">Y</td>
+</tr>
+<tr>
+<td style="text-align: left;">Microsoft Jet Database Access</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">N</td>
+</tr>
+</tbody>
+</table>
+<p>The use of ADO from Dyalog APL compared with the base ODBC API DLL shows on the one hand a little more general performance of the DLL-approach, because of the usual benefit of compiled DLLs vs. interpreted Dyalog APL. On the other hand, the performance of the base function calls in the DLL compared to the speed of the methods in ADO for connecting, query preparing, executing, fetching and closing is practically equal. Finally, ADO is more universal than the DLLs in offering functions, data types, and data sources. Additionally, ADO provides full control of all steps for data access in Dyalog APL.</p>
+<p>The small differences in performance can be mitigated by optimal organisation of the program structure .</p>
+<h2 id="conclusions">Conclusions<a class="headerlink" href="#conclusions" title="Permanent link">&para;</a></h2>
+<p>ADO provides the capability to carry out query and manipulation (SELECT, INSERT, UPDATE, and DELETE statements) of all types of data. To access most popular relational data ADO can use OLE DB directly, or it can use the OLE DB Provider for ODBC. To access other types of data, there are other kinds of data providers.</p>
+<p>Not all ADO features were discussed here, for example:</p>
+<ul>
+<li><strong>Free threading,</strong> that allows one to build very powerful and scalable Web server applications.</li>
+<li><strong>Asynchronous queries,</strong> that return control to the application before the query is completed.</li>
+<li><strong>Remote Recordsets,</strong> that allow one to retrieve and manipulate data remotely, then update the source.</li>
+<li>Events, that allow ADO 2.0 to expose a list of events that can be used to control all aspects of the connection, query, and table access process.</li>
+</ul>
+<p>Since ADO is a COM-based component, called using the Automation interface, Dyalog APL can use ADO and combine high-performance access to any data source with its own capabilities of efficient array data processing.</p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Microsoft, <em>OLE DB 2.0 Programmer’s Reference and Data Access SDK,</em> Microsoft Press, 1998.</li>
+<li>Dyalog APL for Windows, <em>Interface Guide,</em> Dyadic Systems Ltd., 1999.</li>
+</ol></div>
+
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <span class="md-tag">system interfaces</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">data and files</span>
+      
+    
+  </nav>
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.7d14d953.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.67a597eb.min.js"></script>
+      
+        <script src="../assets/javascripts/mathjax.js?v=d492dfd7"></script>
+      
+        <script src="../assets/mathjax-3.2.2/tex-svg.js"></script>
+      
+    
+  </body>
+</html>
