@@ -18,3 +18,5 @@ STEPS FOR EACH LINE
 RULES: write only transcriptions/unindexed/ files (and their image folders), and the lines of your list in the Contents files. Never write under sources/. Do not run git. Do not edit transcriptions/unindexed/README.md, indexed transcriptions (art*.md), or other agents' files. If the content filter stops a piece, note it and move on — do not retry it.
 
 FINAL REPLY (keep it compact): for each line: file written (or "heading only"/skipped and why), printed pages, notable queries and doubts.
+
+**Pictures** (decided by Stephen Taylor 2026-12-29): show photographs, fillers and cartoons, third-party ones included, as images where they were printed, with their captions and any printed credit line; do not merely describe them. Adverts are still left out.

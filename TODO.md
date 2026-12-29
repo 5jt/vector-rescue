@@ -9,6 +9,7 @@ Expected next steps (updated 2026-12-29).
 - [x] Phase 2, Volume 21: done (status page "after Volume 21"). 21:4 was transcribed from the text layer of `sources/sjt/Vector/issues/v214.pdf`, as the wayback scan is damaged.
 - [x] Sullivan (10009460): query on Series/Sequence in place.
 - [x] Unindexed pieces found along the way: superseded by the Second Pass (below); #44 closed.
+- [ ] The 29 articles transcribed on 2026-12-29 (3:4, 7:4, 16:4) are drafts: settle their queries, first 8 against B in Bowman's translate table (10001090).
 - [ ] Phase 3: review checklists (`plans/pdf-review-checklist*.md`), ordered by interest; little-code articles need only their queries checked.
 - [x] Report: OCR words missing from each transcription (build/report.md, last section); 63 flagged.
 - [x] Triaged the 63 flagged (2026-10-11): no omitted passages; misses come from neighbouring articles on shared pages, figures and listings kept as images, and deliberate omissions under queries. Fixed: two wrong page ranges (10004320, 10010900), one missing byline (10006380). XPL (10001020) is the abandoned transcription.
@@ -26,7 +27,8 @@ Expected next steps (updated 2026-12-29).
 - [x] Found on vector.org.uk (#316); in `sources/wordpress/`; the build prefers them to the truncated captures. Their 31 indexed articles link to the scan, with its OCR.
 - [x] Checked the three Contents files against the complete scans (2026-11-22): missing page numbers added; 3:4 regains two authors' rightful items (APL88 is Neville Holmes's, the society news David Preedy's) and its APL 86 heading; 7:4's title *Thoughts on J←f g h* restored. Found in passing: 7:4's Random Vector has its own contents (p.33), including David Appleton's *Sterling's Function* (p.47), not in the index: for the Second Pass sweep.
 - [x] First Pass: transcribed the indexed articles (#350, 2026-12-29): 11 in 3:4, 14 in 7:4, 4 in 16:4; two more in 7:4 were already online.
-- [ ] Second Pass: the unindexed pieces of the three issues (never swept).
+- [ ] **Next.** Second Pass: the unindexed pieces of the three issues (never swept), beginning with 7:4's Random Vector section (contents on p.33), which has David Appleton's *Sterling's Function* (p.47). Show printed pictures as images (`plans/second-pass-brief.md`).
+- [x] Photographs that were only described, or left out, now shown (#354, 2026-12-29): 90, and the two cartoons.
 
 ## WordPress content (Phase 8, #316)
 
