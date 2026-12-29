@@ -25,7 +25,7 @@ Expected next steps (updated 2026-12-29).
 
 - [x] Found on vector.org.uk (#316); in `sources/wordpress/`; the build prefers them to the truncated captures. Their 31 indexed articles link to the scan, with its OCR.
 - [x] Checked the three Contents files against the complete scans (2026-11-22): missing page numbers added; 3:4 regains two authors' rightful items (APL88 is Neville Holmes's, the society news David Preedy's) and its APL 86 heading; 7:4's title *Thoughts on J←f g h* restored. Found in passing: 7:4's Random Vector has its own contents (p.33), including David Appleton's *Sterling's Function* (p.47), not in the index: for the Second Pass sweep.
-- [ ] First Pass: transcribe the indexed articles (#350). 3:4 done (11, 2026-12-29); to do: 14 in 7:4 and 4 in 16:4.
+- [ ] First Pass: transcribe the indexed articles (#350). 3:4 (11) and 7:4 (14) done 2026-12-29; to do: 4 in 16:4.
 - [ ] Second Pass: the unindexed pieces of the three issues (never swept).
 
 ## WordPress content (Phase 8, #316)
